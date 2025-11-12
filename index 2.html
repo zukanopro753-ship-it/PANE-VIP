@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Menu Key - Demo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: linear-gradient(270deg, #ff6ec4, #7873f5, #4ade80, #facc15);
+      background-size: 800% 800%;
+      animation: rainbowBg 20s linear infinite;
+      color: #222;
+    }
+    @keyframes rainbowBg {
+      0% {background-position:0% 50%;}
+      50% {background-position:100% 50%;}
+      100% {background-position:0% 50%;}
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    #key-input {
+      padding: 12px;
+      font-size: 18px;
+      width: 300px;
+      border: 3px solid #007bff;
+      border-radius: 8px;
+      outline: none;
+      animation: borderBlink 2s linear infinite;
+      display: block;
+      margin: 0 auto;
+      box-sizing: border-box;
+      color: #333;
+    }
+    @keyframes borderBlink {
+      0%, 100% { border-color: #007bff; }
+      50% { border-color: #00e676; }
+    }
+    #btn-validate {
+      display: block;
+      margin: 15px auto;
+      padding: 12px 30px;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      background: #007bff;
+      color: white;
+      cursor: pointer;
+      animation: btnBlink 3s linear infinite;
+    }
+    @keyframes btnBlink {
+      0%, 100% { background-color: #007bff; }
+      50% { background-color: #00e676; }
+    }
+    #log {
+      margin-top: 20px;
+      background: rgba(255,255,255,0.8);
+      border-radius: 8px;
+      padding: 10px;
+      max-height: 200px;
+      overflow-y: auto;
+      font-weight: bold;
+      white-space: pre-wrap;
+      box-shadow: 0 0 5px #0003;
+    }
+    #menu {
+      display: none;
+      max-width: 600px;
+      margin: 30px auto 0;
+      background: rgba(255,255,255,0.9);
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 0 15px #0003;
+      animation: menuFadeIn 1.5s ease forwards;
+    }
+    @keyframes menuFadeIn {
+      0% {opacity: 0; transform: translateY(20px);}
+      100% {opacity: 1; transform: translateY(0);}
+    }
+    #menu h3 {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+    .func-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      justify-content: center;
+    }
+    .func-item {
+      background: #007bff;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 30px;
+      cursor: pointer;
+      user-select: none;
+      box-shadow: 0 0 5px #0056b3;
+      transition: background-color 0.3s;
+      flex: 1 1 130px;
+      text-align: center;
+      font-weight: bold;
+      animation: funcBlink 4s linear infinite;
+    }
+    .func-item.active {
+      background: #00e676;
+      box-shadow: 0 0 10px #00c853;
+    }
+    @keyframes funcBlink {
+      0%, 100% {background-color: #007bff;}
+      50% {background-color: #00e676;}
+    }
+    #status {
+      margin-top: 20px;
+      text-align: center;
+      font-weight: bold;
+    }
+    #countdown {
+      font-size: 24px;
+      color: #d32f2f;
+      margin-top: 10px;
+      font-weight: 900;
+      text-shadow: 0 0 5px #d32f2faa;
+    }
+    #btn-logout {
+      margin-top: 20px;
+      display: block;
+      background-color: #d32f2f;
+      color: white;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 200px;
+      margin-left: auto;
+      margin-right: auto;
+      font-weight: bold;
+    }
+    #open-game {
+      margin-top: 10px;
+      display: block;
+      background-color: #4caf50;
+      color: white;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 200px;
+      margin-left: auto;
+      margin-right: auto;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Nhập Key</h2>
+  <input id="key-input" type="text" placeholder="Ví dụ: Phong-1phút hoặc Phong-24h" autocomplete="off" />
+  <button id="btn-validate">Xác nhận key🔥</button>
+
+  <div id="log"></div>
+
+  <!-- Menu chức năng -->
+  <div id="menu">
+    <h3>Menu chức năng</h3>
+    <div class="func-list">
+      <div class="func-item" data-func="aimbot">AIMBOT</div>
+      <div class="func-item" data-func="aimlock">AIMLOCK</div>
+      <div class="func-item" data-func="nhay">NHẠY x10</div>
+      <div class="func-item" data-func="sensitivity">SENSITIVITY MAX</div>
+      <div class="func-item" data-func="norecoil">NORECOIL</div>
+      <div class="func-item" data-func="pixlo">PIX LỐ ĐẦU</div>
+      <div class="func-item" data-func="headtrick">HEADTRICK</div>
+      <div class="func-item" data-func="aimm1887">AIM M1887</div>
+      <div class="func-item" data-func="aimmp40">AIM MP40</div>
+      <div class="func-item" data-func="aimump">AIM UMP</div>
+    </div>
+    <div id="status">
+      Trạng thái key: <span id="key-status" style="color:red;">OFFLINE</span><br/>
+      Thời gian còn lại: <span id="countdown">--:--:--</span>
+    </div>
+    <button id="btn-logout">Đăng xuất key</button>
+    <button id="open-game">Mở Free Fire</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
